@@ -50,7 +50,7 @@ export const VINARIJA = {
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",
   },
-  studio: { naziv: "TM Studio", url: "https://tmstudio.com.hr" },
+  studio: { naziv: "TM Studio", url: "https://www.tmstudio.com.hr" },
 };
 
 /* -----------------------------------------------------------------------------

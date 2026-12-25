@@ -356,7 +356,7 @@ export const copy = {
     demoNote:
       "Studio Kalina je izmišljeni salon — demonstracijski primjer web stranice koju je izradio TM Studio. Usluge, cijene, osoblje i kontakt podaci nisu stvarni.",
     demoLink: "tmstudio.com.hr",
-    demoHref: "https://tmstudio.com.hr",
+    demoHref: "https://www.tmstudio.com.hr",
     madeBy: "Izradio TM Studio",
   },
   mobile: { book: "Naručite se", call: "Nazovite", menu: "Brza navigacija" },
