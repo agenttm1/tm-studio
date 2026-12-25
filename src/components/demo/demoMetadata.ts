@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDemo, demoHref } from "@/data/demos";
+import { SITE_URL } from "@/data/seo";
 
 /**
  * Meta podaci svake demo rute.
@@ -14,7 +15,7 @@ export function demoMetadata(slug: string): Metadata {
   const description = `Demonstracijska stranica izmišljenog posla (${demo.business.toLowerCase()}), izradio TM Studio. ${demo.tagline}`;
 
   return {
-    metadataBase: new URL("https://tmstudio.com.hr"),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },

@@ -4,7 +4,8 @@
 
 import { CONTACT, HERO } from "./site";
 
-export const SITE_URL = "https://tmstudio.com.hr";
+// s "www", jer tmstudio.com.hr preusmjerava ovamo: oznake moraju navesti konačnu adresu
+export const SITE_URL = "https://www.tmstudio.com.hr";
 
 export const SEO = {
   name: "TM Studio",

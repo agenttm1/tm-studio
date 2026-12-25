@@ -114,7 +114,7 @@ export const villa = {
   siteUrl: "https://villa-olea.tmstudio.com.hr",
   studio: {
     name: "TM Studio",
-    url: "https://tmstudio.com.hr",
+    url: "https://www.tmstudio.com.hr",
   },
 } as const;
 
