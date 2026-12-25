@@ -2,6 +2,8 @@ import { Check } from "lucide-react";
 import { PACKAGES, PRICE_FOOTNOTE } from "@/data/site";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { PONUDA } from "@/data/ponuda";
+import { PONUDA_FORM_TEXT } from "@/components/ponuda/Ponuda";
 import PackageButton from "./PackageButton";
 
 export default function Cijene() {
@@ -18,6 +20,7 @@ export default function Cijene() {
       <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-stretch">
         {PACKAGES.map((pkg, i) => {
           const f = pkg.featured;
+          const offer = PONUDA.active && PONUDA.packageName === pkg.name;
           return (
             <article
               key={pkg.name}
@@ -39,9 +42,24 @@ export default function Cijene() {
                 <span
                   className={`whitespace-nowrap text-4xl font-semibold tracking-[-0.03em] tabular-nums ${f ? "" : "text-gold"}`}
                 >
-                  {pkg.price}
+                  {offer ? (
+                    <>
+                      <span className="pn-price-regular">{pkg.price}</span>
+                      <span className="pn-price-offer">{PONUDA.price}</span>
+                    </>
+                  ) : (
+                    pkg.price
+                  )}
                 </span>
-                <span className={`text-sm ${f ? "text-gold-ink/80" : "text-faint"}`}>{pkg.priceNote}</span>
+                <span className={`text-sm ${f ? "text-gold-ink/80" : "text-faint"}`}>
+                  {offer && <span className="pn-price-offer">umjesto {PONUDA.oldPrice}, </span>}
+                  {pkg.priceNote}
+                </span>
+                {offer && (
+                  <span className="pn-price-offer w-full text-sm font-bold text-[#8f1515]">
+                    {PONUDA.name}, vrijedi {PONUDA.untilText}
+                  </span>
+                )}
               </p>
 
               <ul className={`mt-7 flex-1 space-y-3 border-t pt-7 ${f ? "border-gold-ink/20" : "border-line"}`}>
@@ -54,7 +72,7 @@ export default function Cijene() {
               </ul>
 
               <div className="mt-9">
-                <PackageButton name={pkg.name} featured={f} />
+                <PackageButton name={pkg.name} featured={f} offerText={offer ? PONUDA_FORM_TEXT : undefined} />
               </div>
             </article>
           );

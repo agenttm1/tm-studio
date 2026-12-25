@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./bozic.css"; /* sezonska tema, sama se pali i gasi */
+@import "./ponuda.css"; /* ponuda s rokom, sama se povuče */
 
 /* Demo stranice imaju vlastiti CSS (src/components/demo/<demo>/<demo>.css) —
    TM stranica ih ne čita, da ne nosi tuđe klase. */

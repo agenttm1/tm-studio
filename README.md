@@ -88,3 +88,9 @@ Pregled izvan sezone: dodaj na adresu `?bozic=on`, `?bozic=godina` ili `?bozic=o
 
 Izgled je u `src/app/(site)/bozic.css`, dijelovi u `src/components/bozic/Bozic.tsx`, crteži u `public/bozic/`.
 Crteži se preuzimaju tek nakon učitavanja stranice, a izvan sezone uopće ne.
+
+## Ponuda s rokom (snijeg na dnu ekrana)
+
+Sve je u `src/data/ponuda.ts`: paket, cijena, stara cijena, početak i kraj, te `active: false` za gašenje.
+Nakon roka se traka sama povuče, a u cjenik se vrati redovna cijena. Rok je isti za sve posjetitelje;
+visina nanosa prati koliko je vremena ponude prošlo. Pregled: `?ponuda=on` ili `?ponuda=off`.
