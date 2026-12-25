@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { BozicCestitka, BozicLampice } from "@/components/bozic/Bozic";
 import Button from "@/components/ui/Button";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { AUDIENCE, HERO } from "@/data/site";
@@ -12,11 +13,12 @@ const srcSet = (slug: string) => `/hero/${slug}-720.webp 720w, /hero/${slug}.web
 // Bira citat prije prvog iscrtavanja: nasumično, ali nikad isti kao prošli put
 // (zadnji se pamti u localStorageu). Postavlja <html data-hero="N">, a CSS ispod
 // prikaže samo taj citat i snimku njegovog demoa — nema treptanja ni skakanja.
-// Odabranu snimku odmah i najavi pregledniku (preload), da stigne s tekstom.
+// Na računalu odabranu snimku odmah i najavi (preload), da stigne s tekstom. Na
+// mobitelu je ispod prvog ekrana, pa ne smije oduzimati mrežu tekstu i fontu.
 // Bez JavaScripta (ili ako skripta padne) vidi se prvi citat.
 const PICK_SCRIPT = `(function(){var s=${JSON.stringify(
   VARIANTS.map((v) => v.demo.slug)
-)},n=s.length,k="${STORAGE_KEY}",i;try{var l=localStorage.getItem(k);l=l===null?-1:+l;i=Math.floor(Math.random()*(l>=0&&l<n?n-1:n));if(l>=0&&l<n&&i>=l)i++;localStorage.setItem(k,i)}catch(e){i=Math.floor(Math.random()*n)}document.documentElement.setAttribute("data-hero",i);var p=document.createElement("link");p.rel="preload";p.as="image";p.imageSrcset="/hero/"+s[i]+"-720.webp 720w, /hero/"+s[i]+".webp 1280w";p.imageSizes="${SIZES}";document.head.appendChild(p)})();`;
+)},n=s.length,k="${STORAGE_KEY}",i;try{var l=localStorage.getItem(k);l=l===null?-1:+l;i=Math.floor(Math.random()*(l>=0&&l<n?n-1:n));if(l>=0&&l<n&&i>=l)i++;localStorage.setItem(k,i)}catch(e){i=Math.floor(Math.random()*n)}document.documentElement.setAttribute("data-hero",i);var p=document.createElement("link");p.rel="preload";p.as="image";p.media="(min-width: 1024px)";p.imageSrcset="/hero/"+s[i]+"-720.webp 720w, /hero/"+s[i]+".webp 1280w";p.imageSizes="${SIZES}";document.head.appendChild(p)})();`;
 
 const VARIANT_CSS = [
   ".tm-hero-v{display:none}",
@@ -42,14 +44,16 @@ function MarqueeWords() {
 
 export default function Hero() {
   return (
-    <section id="pocetna">
+    <section id="pocetna" className="relative">
       <script dangerouslySetInnerHTML={{ __html: PICK_SCRIPT }} />
       <style dangerouslySetInnerHTML={{ __html: VARIANT_CSS }} />
+      <BozicLampice />
 
       {/* Mobitel: tekst → činjenice → snimka (snimka je ispod prvog ekrana, pa se
           tekst iscrta prvi). Računalo: tekst i snimka jedno uz drugo, činjenice ispod. */}
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 pb-14 pt-28 sm:px-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-16 lg:pb-20 lg:pt-44">
         <div className="order-1">
+          <BozicCestitka />
           {/* Naslov, citat i opis NEMAJU ulaznu animaciju: to je najveći tekst na
               ekranu i mora biti iscrtan odmah (LCP). Pokret nose zlatno "bojenje"
               citata, gumbi, snimka i traka. */}
@@ -98,7 +102,7 @@ export default function Hero() {
               <a
                 href={demoHref(v.demo.slug)}
                 aria-label={`Otvorite demo primjer ${v.demo.name}`}
-                className="block rounded-lg ring-1 ring-gold/50 transition-transform duration-300 hover:-translate-y-1"
+                className="bz-cap block rounded-lg ring-1 ring-gold/50 transition-transform duration-300 hover:-translate-y-1"
               >
                 <BrowserFrame url={v.demo.fakeDomain}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,7 +155,7 @@ export default function Hero() {
       </div>
 
       {/* zlatna traka: za koga radimo */}
-      <div className="tm-marquee overflow-hidden bg-gold py-4 text-gold-ink">
+      <div className="tm-marquee bz-cap overflow-hidden bg-gold py-4 text-gold-ink">
         <p className="sr-only">Radimo za: {AUDIENCE.join(", ")}.</p>
         <div aria-hidden className="tm-marquee-track flex w-max">
           {/* tri kopije: dovoljno i za najšire ekrane, a pomak je točno jedna kopija */}

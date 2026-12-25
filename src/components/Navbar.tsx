@@ -43,8 +43,10 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a href="#pocetna" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tm-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full ring-1 ring-gold/60" />
+          <span className="bz-hat">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/tm-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full ring-1 ring-gold/60" />
+          </span>
           <span className="text-[15px] font-semibold tracking-tight text-paper">TM Studio</span>
         </a>
 

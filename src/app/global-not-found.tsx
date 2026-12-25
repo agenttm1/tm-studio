@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { geist } from "@/fonts/geist";
 import "./(site)/globals.css";
-
-const geist = Geist({ variable: "--font-geist", subsets: ["latin", "latin-ext"], display: "swap" });
 
 // Glavna stranica i svaki demo imaju svoj root layout, pa nema jednog layouta
 // iz kojeg bi se složila 404 stranica. Ova se prikazuje za svaku nepostojeću adresu.

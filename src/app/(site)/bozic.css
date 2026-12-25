@@ -1,0 +1,192 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BOŽIĆNA TEMA. Pali se sama po datumu (src/data/bozic.ts): skripta u
+   components/bozic/Bozic.tsx postavi <html data-bozic>. Izvan sezone je sve
+   ispod ugašeno i ništa se ne učitava.
+
+   Brzina: animiraju se samo transform i opacity (posao grafičke kartice, ne
+   glavne niti); snijeg su tri pločice koje se ponavljaju, ne stotine elemenata.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.bz {
+  display: none;
+}
+html[data-bozic] .bz {
+  display: block;
+}
+
+/* tekst ovisno o razdoblju i o tome pada li snijeg */
+html[data-bozic="bozic"] .bz-if-godina,
+html[data-bozic="godina"] .bz-if-bozic,
+html[data-snijeg="off"] .bz-if-snow,
+html:not([data-snijeg="off"]) .bz-if-nosnow {
+  display: none;
+}
+
+/* ── Snijeg: iza sadržaja, pa ne smeta čitanju ────────────────────────────── */
+html[data-bozic] body {
+  background-color: transparent; /* pozadinu daje <html>; inače bi prekrila snijeg */
+}
+.bz-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.bz-snow i {
+  position: absolute;
+  inset: calc(-1 * var(--h)) 0 0;
+}
+.bz-snow i:nth-child(1) {
+  --h: 380px;
+  --s: 32s;
+}
+.bz-snow i:nth-child(2) {
+  --h: 460px;
+  --s: 23s;
+}
+.bz-snow i:nth-child(3) {
+  --h: 620px;
+  --s: 17s;
+}
+/* pomak za točno jednu pločicu: kraj i početak su isti, pa nema skoka */
+@keyframes bz-fall {
+  to { transform: translate3d(0, var(--h), 0); }
+}
+
+/* ── Lampice ispod zaglavlja ──────────────────────────────────────────────── */
+.bz-lights,
+.bz-lights i {
+  height: 48px;
+  background-repeat: repeat-x;
+  background-position: 50% 0;
+}
+.bz-lights {
+  position: absolute;
+  inset: calc(3.9rem + env(safe-area-inset-top, 0px)) 0 auto;
+  pointer-events: none;
+}
+.bz-lights i {
+  position: absolute;
+  inset: 0;
+}
+@keyframes bz-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.12; }
+}
+
+/* ── Čestitka ─────────────────────────────────────────────────────────────── */
+html[data-bozic] .bz-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-paper);
+}
+.bz-greeting p {
+  font-weight: 600;
+}
+.bz-greeting button {
+  min-height: 1.75rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bz-greeting button:hover {
+  color: var(--color-gold);
+}
+
+/* ── Kapa na logu, snijeg na rubovima, mašna na istaknutom paketu ─────────── */
+html[data-bozic] :is(.bz-hat, .bz-gift, .bz-cap) {
+  position: relative;
+}
+html[data-bozic] .bz-hat::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -5px;
+  width: 27px;
+  height: 22px;
+  rotate: -14deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='28' viewBox='0 0 34 28'%3E%3Cpath d='M4 21C7 8 15 2 23 4c5 1 8 5 8 11-4-4-7-4-8-2l3 8z' fill='%23d62828'/%3E%3Crect x='1' y='19' width='27' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='31' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html[data-bozic] :is(.bz-cap, .bz-gift)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'%3E%3Cpath d='M0 0H160V12C152 12 148 12 139 12S128 7 119 8 107 15 97 15 86 8 77 8 66 12 57 11 46 6 37 7 25 14 16 13 8 12 0 12Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;
+}
+html[data-bozic] .bz-gift::before {
+  inset: -4px 0 auto;
+  border-radius: 8px 8px 0 0;
+}
+html[data-bozic] .bz-gift::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: 22px;
+  width: 72px;
+  height: 52px;
+  pointer-events: none;
+}
+
+/* ── Zimski prizor iznad footera ──────────────────────────────────────────── */
+html[data-bozic] .bz-scene {
+  position: relative;
+  overflow: hidden;
+}
+.bz-scene img {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 18.06vw, 340px);
+  object-fit: cover;
+  object-position: 72% 100%;
+}
+
+/* ── Crteži stižu tek nakon učitavanja (html[data-bozic-go]), pa ne usporavaju
+      prvi prikaz; onda se blago pojave ─────────────────────────────────────── */
+.bz-snow,
+.bz-lights {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+html[data-bozic-go] :is(.bz-snow, .bz-lights) {
+  opacity: 1;
+}
+html[data-bozic-go] {
+  .bz-snow i:nth-child(1) { background-image: url("/bozic/snijeg1.svg"); }
+  .bz-snow i:nth-child(2) { background-image: url("/bozic/snijeg2.svg"); }
+  .bz-snow i:nth-child(3) { background-image: url("/bozic/snijeg3.svg"); }
+  .bz-lights { background-image: url("/bozic/lampice.svg"); }
+  .bz-lights i:nth-child(1) { background-image: url("/bozic/svjetla1.svg"); }
+  .bz-lights i:nth-child(2) { background-image: url("/bozic/svjetla2.svg"); }
+  .bz-gift::after { background: url("/bozic/masna.svg") no-repeat; }
+}
+
+/* ── Pokret: samo uz dopuštenje sustava i dok ga posjetitelj ne zaustavi ───── */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-bozic-go]:not([data-snijeg="off"]) .bz-snow i {
+    animation: bz-fall var(--s) linear infinite;
+  }
+  html[data-bozic-go]:not([data-snijeg="off"]) .bz-lights i {
+    animation: bz-twinkle 1.5s ease-in-out infinite alternate;
+  }
+  html[data-bozic-go]:not([data-snijeg="off"]) .bz-lights i:nth-child(2) {
+    animation-delay: -1.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-greeting button {
+    display: none; /* nema pokreta, pa nema što zaustaviti */
+  }
+}
+html[data-snijeg="off"] .bz-snow {
+  visibility: hidden;
+}

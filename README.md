@@ -75,3 +75,16 @@ Boje i font su na jednom mjestu: `@theme` u `src/app/(site)/globals.css`
 (`bg-ink`, `border-line`, `text-paper`, `text-muted`, `text-gold` …). Zlatna je naglasak
 (gumb, oznaka, aktivno stanje), ne ukras. Zajednički dijelovi: `ui/Section`, `ui/SectionHeading`,
 `ui/Button`, `ui/BrowserFrame`. Sav tekst je u `src/data/site.ts`.
+
+**Font:** `src/fonts/geist-tm.woff2` je Geist skraćen na znakove koji nam trebaju (15 KB umjesto 45 KB).
+Ako zatreba novi znak (npr. drugi jezik), iz `Geist-Variable.ttf` (npm paket `geist`) treba ponovno napraviti
+datoteku: `fonttools varLib.instancer … wght=400:700`, pa `pyftsubset … --flavor=woff2` s dodanim znakom.
+
+## Božićna tema
+
+Pali se sama 1. prosinca i gasi nakon 6. siječnja (od 27. prosinca piše novogodišnja čestitka).
+Datumi, tekst čestitke i prekidač (`auto` / `on` / `off`) su u `src/data/bozic.ts`.
+Pregled izvan sezone: dodaj na adresu `?bozic=on`, `?bozic=godina` ili `?bozic=off`.
+
+Izgled je u `src/app/(site)/bozic.css`, dijelovi u `src/components/bozic/Bozic.tsx`, crteži u `public/bozic/`.
+Crteži se preuzimaju tek nakon učitavanja stranice, a izvan sezone uopće ne.

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./bozic.css"; /* sezonska tema, sama se pali i gasi */
 
 /* Demo stranice imaju vlastiti CSS (src/components/demo/<demo>/<demo>.css) —
    TM stranica ih ne čita, da ne nosi tuđe klase. */
@@ -25,7 +26,7 @@
   --color-foreground: #edebe6;
   --color-surface: #121211;
 
-  /* Geist dolazi iz next/font u layout.tsx (varijabla --font-geist na <html>) */
+  /* Geist dolazi iz src/fonts/geist.ts (varijabla --font-geist na <html>) */
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
