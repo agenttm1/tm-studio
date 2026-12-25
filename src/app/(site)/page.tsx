@@ -8,6 +8,7 @@ import Cijene from "@/components/sections/Cijene";
 import Pitanja from "@/components/sections/Pitanja";
 import Kontakt from "@/components/Kontakt";
 import Footer from "@/components/Footer";
+import { BozicPrizor, BozicStart } from "@/components/bozic/Bozic";
 import { businessJsonLd } from "@/data/seo";
 
 // Otkrivanje pri skrolanju: kad element s data-reveal uđe u ekran, dobije
@@ -19,6 +20,7 @@ const REVEAL_SCRIPT = `(function(){if(!("IntersectionObserver" in window)||match
 export default function Home() {
   return (
     <>
+      <BozicStart />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }}
@@ -34,6 +36,7 @@ export default function Home() {
         <Pitanja />
         <Kontakt />
       </main>
+      <BozicPrizor />
       <Footer />
       <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
     </>

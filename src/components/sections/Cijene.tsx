@@ -25,7 +25,7 @@ export default function Cijene() {
               style={{ "--d": i } as React.CSSProperties}
               className={`flex flex-col rounded-lg p-7 md:p-9 ${
                 f
-                  ? "bg-gold text-gold-ink shadow-[0_30px_80px_-30px_var(--color-gold)] lg:-my-3"
+                  ? "bz-gift bg-gold text-gold-ink shadow-[0_30px_80px_-30px_var(--color-gold)] lg:-my-3"
                   : "border border-line transition-colors duration-300 hover:border-gold/60"
               }`}
             >

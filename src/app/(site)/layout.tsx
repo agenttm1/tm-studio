@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import { SEO, SITE_URL } from "@/data/seo";
+import { geist } from "@/fonts/geist";
 import "./globals.css";
-
-// Jedan font za cijelu stranicu. latin-ext je obavezan za č, ć i đ.
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
