@@ -9,6 +9,7 @@ import Pitanja from "@/components/sections/Pitanja";
 import Kontakt from "@/components/Kontakt";
 import Footer from "@/components/Footer";
 import { BozicPrizor, BozicStart } from "@/components/bozic/Bozic";
+import { PonudaNanos } from "@/components/ponuda/Ponuda";
 import { businessJsonLd } from "@/data/seo";
 
 // Otkrivanje pri skrolanju: kad element s data-reveal uđe u ekran, dobije
@@ -38,6 +39,7 @@ export default function Home() {
       </main>
       <BozicPrizor />
       <Footer />
+      <PonudaNanos />
       <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
     </>
   );
